@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Eric TCHATCHOUANG TOWA | Ingénieur Solutions &amp; Infrastructures IT</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --surface: #f9fbfd;
+      --text: #18202c;
+      --muted: #526071;
+      --accent: #0f4c81;
+      --accent-soft: #eaf2f9;
+      --border: #dfe6ee;
+      --btn-text: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141c;
+      --card: #161d28;
+      --surface: #1c2533;
+      --text: #e6edf5;
+      --muted: #9aa8ba;
+      --accent: #58a6ff;
+      --accent-soft: #1f2e42;
+      --border: #2a3546;
+      --btn-text: #0b1118;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 360px;
+    }
+
+    .photo-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    h1 { font-size: 1.85rem; line-height: 1.2; letter-spacing: -0.01em; }
+    .role { color: var(--accent); font-weight: 600; margin-top: 4px; font-size: 1.05rem; }
+    .meta { color: var(--muted); font-size: 0.93rem; margin-top: 6px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--accent);
+      border: none;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--btn-text);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: var(--btn-text); }
+    .btn-secondary { background: transparent; color: var(--accent); }
+
+    section { margin-top: 28px; }
+
+    h2 {
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--accent-soft);
+    }
+
+    .item { margin-bottom: 20px; }
+    .item:last-child { margin-bottom: 0; }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .date { color: var(--muted); font-weight: 500; font-size: 0.88rem; }
+    .org { color: var(--muted); font-size: 0.93rem; margin: 2px 0 8px; }
+
+    ul.details { padding-left: 18px; }
+    ul.details li { margin-bottom: 6px; font-size: 0.95rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .skill-group h3 {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .skill-group p {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .container { padding: 20px; }
+      .identity { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .photo-frame { width: 84px; height: 84px; }
+      h1 { font-size: 1.5rem; }
+    }
+
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --card: #ffffff;
+        --surface: #ffffff;
+        --text: #18202c;
+        --muted: #526071;
+        --accent: #0f4c81;
+        --accent-soft: #eaf2f9;
+        --border: #dfe6ee;
+      }
+      body { background: #fff; padding: 0; }
+      .container { border: none; padding: 0; }
+      .actions { display: none; }
+      .skill-group, .item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="identity">
+        <div class="photo-frame" aria-label="Photo de profil">
+          <img
+            src="photo.jpg"
+            alt="Eric TCHATCHOUANG TOWA"
+            onerror="this.remove(); this.parentElement.textContent='ET';"
+          />
+        </div>
+        <div>
+          <h1>Eric TCHATCHOUANG TOWA</h1>
+          <p class="role" id="role"></p>
+          <p class="meta" id="meta"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" type="button" data-lang="fr">FR</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+        <button class="btn btn-secondary" type="button" id="themeBtn"></button>
+        <a class="btn btn-primary" href="mailto:ttchaterik@gmail.com" id="contactBtn"></a>
+        <button class="btn btn-secondary" type="button" onclick="window.print()" id="printBtn"></button>
+      </div>
+    </header>
+
+    <section>
+      <h2 id="profileTitle"></h2>
+      <p id="profileText"></p>
+    </section>
+
+    <section>
+      <h2 id="expTitle"></h2>
+      <div id="expList"></div>
+    </section>
+
+    <section>
+      <h2 id="skillsTitle"></h2>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section>
+      <h2 id="eduTitle"></h2>
+      <div id="eduList"></div>
+    </section>
+
+    <section>
+      <h2 id="langTitle"></h2>
+      <p id="langText"></p>
+    </section>
+
+    <footer>
+      <a href="mailto:ttchaterik@gmail.com">ttchaterik@gmail.com</a>
+      <a href="tel:+237681050310">(+237) 681050310</a>
+      <a href="https://www.linkedin.com/in/tchatek" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span>Rue 2371 Bonapriso, Douala (Cameroun)</span>
+    </footer>
+  </main>
+
+  <script>
+    const content = {
+      fr: {
+        pageTitle: "CV — Eric TCHATCHOUANG TOWA | Ingénieur Solutions & Infrastructures IT",
+        role: "Ingénieur Solutions & Infrastructures IT",
+        meta: "Rue 2371 Bonapriso, Douala (Cameroun) • (+237) 681050310",
+        contactBtn: "Me contacter",
+        printBtn: "Imprimer / PDF",
+        themeToDark: "Sombre",
+        themeToLight: "Clair",
+        profileTitle: "Profil",
+        profileText:
+          "Ingénieur Solutions & Infrastructures IT bilingue (français et anglais), titulaire d'un Master Européen d'Informatique. Expérience confirmée en administration réseaux et systèmes (Windows/Linux), cybersécurité périmétrique et postes, virtualisation, support applicatif et automatisation Python.",
+        expTitle: "Expériences professionnelles",
+        experiences: [
+          {
+            title: "Consultant IT indépendant",
+            date: "01 décembre 2026 – Présent",
+            org: "Freelance — Douala (Cameroun)",
+            bullets: [
+              "Outil CLI de Planification & d'Analyse KPI (Python) : conception d'une solution modulaire en Python pur (6 modules + déploiement .bat clé en main) automatisant la génération de plannings sous contraintes multi-critères, la normalisation de données CSV bilingues (FR/EN) et le calcul automatique des taux de ponctualité et d'absentéisme. Réduction du temps de planification de 3 heures à moins de 10 secondes."
+            ]
+          },
+          {
+            title: "Assistant support digital",
+            date: "Juin 2026 – Novembre 2026",
+            org: "Community Credit Company PLC (EMF catégorie 2) — Douala (Cameroun)",
+            bullets: [
+              "Démarchage de clients : présentation des fonctionnalités et avantages de l'application de banque mobile et des plateformes bancaires numériques, et accompagnement à la souscription.",
+              "Résolution d'incidents courants : déblocage de comptes, assistance utilisateurs sur l'application mobile et les plateformes numériques, et escalade vers les niveaux N2/N3.",
+              "Suivi de la qualité de service : collecte des retours abonnés, documentation des incidents et remontée des avis et bugs récurrents aux équipes informatiques."
+            ]
+          },
+          {
+            title: "Responsable support IT",
+            date: "Juin 2020 – Janvier 2026",
+            org: "SCI-ABANE SARL (société immobilière) — Douala (Cameroun)",
+            bullets: [
+              "Support & Gestion de Parc : pilotage du support utilisateurs (~60 tickets/mois sur GLPI), administration de 20 postes Windows (Samba AD DC, GPO, WAPT) et sauvegardes (UrBackup/NAS).",
+              "Réseaux & Infrastructure : administration MikroTik RouterOS v7 (Dual-WAN récursif, VLAN, Wi-Fi 6 PoE+, VPN WireGuard) et déploiement d'un réseau isolé de vidéosurveillance IP (4 caméras PoE, NVR 60j).",
+              "Sécurité & Supervision : sécurisation périmétrique (pfSense, Snort IDS/IPS, Squid, pfBlockerNG), sécurité des postes (Wazuh, BitLocker, Defender) et accès distant (RustDesk)."
+            ]
+          },
+          {
+            title: "Technicien support IT & applicatif",
+            date: "Janvier 2015 – Mai 2016",
+            org: "École Polytechnique de Niamey (éducation) — Niamey (Niger)",
+            bullets: [
+              "Support Applicatif & Dev/Test : gestion d'une infrastructure Ubuntu (KVM, Docker/Portainer) ; résolution d'incidents (analyse de logs, dépendances) et restauration d'environnements.",
+              "Sécurité & Monitoring : sécurisation des accès (SSH, UFW, Fail2Ban, WireGuard), supervision temps réel (Netdata, Cockpit) et sauvegardes chiffrées automatisées (Restic).",
+              "Services & Bases de données : administration de GitLab, SGBD (PostgreSQL, MySQL, MariaDB), reverse proxy (Nginx Proxy Manager) et partages réseau Samba."
+            ]
+          },
+          {
+            title: "Assistant ICT",
+            date: "Juillet 2014 – Décembre 2014",
+            org: "World Food Program (ONG) — Niamey (Niger)",
+            bullets: [
+              "Réseaux & VPN : interconnexion sécurisée de sites distants (FortiGate, WireGuard) avec routage applicatif et bascule automatique multi-opérateurs (3G / VSAT).",
+              "VoIP & Télécoms : sécurisation et optimisation des flux IPBX sur liaisons contraintes (VLAN, QoS, codecs G.729/Opus).",
+              "Sécurité Cloud & Postes : protection des environnements Windows et sécurisation des accès applicatifs cloud (MFA, filtrage DNS)."
+            ]
+          }
+        ],
+        skillsTitle: "Compétences techniques",
+        skills: [
+          {
+            group: "Réseaux & Télécoms",
+            items: "MikroTik RouterOS v7 (Dual-WAN, VLAN, Wi-Fi 6 PoE+), FortiGate, VPN WireGuard, VoIP / IPBX (QoS, G.729, Opus)"
+          },
+          {
+            group: "Cybersécurité & Accès",
+            items: "pfSense, Snort IDS/IPS, Squid, pfBlockerNG, Wazuh, BitLocker, Defender, UFW, Fail2Ban, SSH, MFA, filtrage DNS"
+          },
+          {
+            group: "Systèmes, Virtualisation & Sauvegardes",
+            items: "Ubuntu Linux, Windows, Samba AD DC, GPO, WAPT, KVM, Docker, Portainer, UrBackup/NAS, Restic"
+          },
+          {
+            group: "Support, Supervision & Automatisation",
+            items: "Python (CLI modulaire, CSV, KPI), GLPI, Netdata, Cockpit, GitLab, PostgreSQL, MySQL, MariaDB, Nginx Proxy Manager, RustDesk"
+          }
+        ],
+        eduTitle: "Formation",
+        education: [
+          {
+            title: "Master Européen d'Informatique",
+            date: "Octobre 2013 – Décembre 2015",
+            org: "Fédération Européenne des Écoles — Genève (Suisse)"
+          },
+          {
+            title: "Diplôme Européen d'Études Supérieures en Informatique, Réseau & Sécurité",
+            date: "Octobre 2010 – Septembre 2013",
+            org: "Fédération Européenne des Écoles — Genève (Suisse)"
+          }
+        ],
+        langTitle: "Langues",
+        langText: "Bilingue : Français & Anglais."
+      },
+      en: {
+        pageTitle: "Resume — Eric TCHATCHOUANG TOWA | IT Solutions & Infrastructure Engineer",
+        role: "IT Solutions & Infrastructure Engineer",
+        meta: "Rue 2371 Bonapriso, Douala (Cameroon) • (+237) 681050310",
+        contactBtn: "Contact me",
+        printBtn: "Print / PDF",
+        themeToDark: "Dark",
+        themeToLight: "Light",
+        profileTitle: "Profile",
+        profileText:
+          "Bilingual (French and English) IT Solutions & Infrastructure Engineer holding a European Master's degree in Computer Science. Proven experience in network and systems administration (Windows/Linux), perimeter and endpoint security, virtualization, application support, and Python automation.",
+        expTitle: "Work Experience",
+        experiences: [
+          {
+            title: "Independent IT Consultant",
+            date: "December 1, 2026 – Present",
+            org: "Freelance — Douala (Cameroon)",
+            bullets: [
+              "CLI Scheduling & KPI Analytics Tool (Python): designed a modular pure-Python solution (6 modules + turnkey .bat deployment) automating multi-constraint schedule generation, bilingual CSV data normalization (FR/EN), and automatic punctuality and absenteeism rate calculation. Cut scheduling time from 3 hours to under 10 seconds."
+            ]
+          },
+          {
+            title: "Digital Support Assistant",
+            date: "June 2026 – November 2026",
+            org: "Community Credit Company PLC (Category 2 MFI) — Douala (Cameroon)",
+            bullets: [
+              "Customer outreach: presented features and benefits of the mobile banking app and digital banking platforms, and guided customer onboarding.",
+              "Incident resolution: unlocked accounts, assisted users on mobile and digital banking platforms, and escalated issues to Tier 2/3 teams.",
+              "Service quality tracking: gathered subscriber feedback, documented incidents, and reported recurring bugs and user feedback to IT teams."
+            ]
+          },
+          {
+            title: "IT Support Lead",
+            date: "June 2020 – January 2026",
+            org: "SCI-ABANE SARL (Real Estate) — Douala (Cameroon)",
+            bullets: [
+              "Support & Endpoint Management: led user support (~60 tickets/month in GLPI), administered 20 Windows workstations (Samba AD DC, GPO, WAPT), and managed backups (UrBackup/NAS).",
+              "Networking & Infrastructure: administered MikroTik RouterOS v7 (recursive Dual-WAN, VLANs, Wi-Fi 6 PoE+, WireGuard VPN) and deployed an isolated IP video surveillance network (4 PoE cameras, 60-day NVR).",
+              "Security & Monitoring: implemented perimeter security (pfSense, Snort IDS/IPS, Squid, pfBlockerNG), endpoint protection (Wazuh, BitLocker, Defender), and remote access (RustDesk)."
+            ]
+          },
+          {
+            title: "IT & Application Support Technician",
+            date: "January 2015 – May 2016",
+            org: "École Polytechnique de Niamey (Education) — Niamey (Niger)",
+            bullets: [
+              "Application & Dev/Test Support: managed an Ubuntu infrastructure (KVM, Docker/Portainer), resolved incidents (log and dependency analysis), and restored environments.",
+              "Security & Monitoring: hardened access (SSH, UFW, Fail2Ban, WireGuard), configured real-time monitoring (Netdata, Cockpit), and automated encrypted backups (Restic).",
+              "Services & Databases: administered GitLab, relational databases (PostgreSQL, MySQL, MariaDB), reverse proxy (Nginx Proxy Manager), and Samba file shares."
+            ]
+          },
+          {
+            title: "ICT Assistant",
+            date: "July 2014 – December 2014",
+            org: "World Food Program (NGO) — Niamey (Niger)",
+            bullets: [
+              "Networks & VPN: interconnected remote sites securely (FortiGate, WireGuard) with application routing and automatic multi-carrier failover (3G / VSAT).",
+              "VoIP & Telecoms: secured and optimized IPBX traffic over constrained links (VLAN, QoS, G.729/Opus codecs).",
+              "Cloud & Endpoint Security: protected Windows environments and secured cloud application access (MFA, DNS filtering)."
+            ]
+          }
+        ],
+        skillsTitle: "Technical Skills",
+        skills: [
+          {
+            group: "Networking & Telecoms",
+            items: "MikroTik RouterOS v7 (Dual-WAN, VLAN, Wi-Fi 6 PoE+), FortiGate, WireGuard VPN, VoIP / IPBX (QoS, G.729, Opus)"
+          },
+          {
+            group: "Cybersecurity & Access",
+            items: "pfSense, Snort IDS/IPS, Squid, pfBlockerNG, Wazuh, BitLocker, Defender, UFW, Fail2Ban, SSH, MFA, DNS filtering"
+          },
+          {
+            group: "Systems, Virtualization & Backups",
+            items: "Ubuntu Linux, Windows, Samba AD DC, GPO, WAPT, KVM, Docker, Portainer, UrBackup/NAS, Restic"
+          },
+          {
+            group: "Support, Monitoring & Automation",
+            items: "Python (modular CLI, CSV, KPI), GLPI, Netdata, Cockpit, GitLab, PostgreSQL, MySQL, MariaDB, Nginx Proxy Manager, RustDesk"
+          }
+        ],
+        eduTitle: "Education",
+        education: [
+          {
+            title: "European Master's Degree in Computer Science",
+            date: "October 2013 – December 2015",
+            org: "Federation for European Education (FEDE) — Geneva (Switzerland)"
+          },
+          {
+            title: "European Bachelor's Degree in Computer Science, Networking & Security",
+            date: "October 2010 – September 2013",
+            org: "Federation for European Education (FEDE) — Geneva (Switzerland)"
+          }
+        ],
+        langTitle: "Languages",
+        langText: "Bilingual: French & English."
+      }
+    };
+
+    let currentLang = localStorage.getItem("cv_lang") === "en" ? "en" : "fr";
+    let currentTheme =
+      localStorage.getItem("cv_theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    function updateThemeButton() {
+      const data = content[currentLang];
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      document.getElementById("themeBtn").textContent =
+        currentTheme === "dark" ? data.themeToLight : data.themeToDark;
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render(lang) {
+      currentLang = lang;
+      const data = content[lang];
+      document.documentElement.lang = lang;
+      document.title = data.pageTitle;
+      document.getElementById("role").textContent = data.role;
+      document.getElementById("meta").textContent = data.meta;
+      document.getElementById("contactBtn").textContent = data.contactBtn;
+      document.getElementById("printBtn").textContent = data.printBtn;
+      document.getElementById("profileTitle").textContent = data.profileTitle;
+      document.getElementById("profileText").textContent = data.profileText;
+      document.getElementById("expTitle").textContent = data.expTitle;
+      document.getElementById("skillsTitle").textContent = data.skillsTitle;
+      document.getElementById("eduTitle").textContent = data.eduTitle;
+      document.getElementById("langTitle").textContent = data.langTitle;
+      document.getElementById("langText").textContent = data.langText;
+
+      document.getElementById("expList").innerHTML = data.experiences
+        .map(
+          (exp) => `
+            <article class="item">
+              <div class="item-head">
+                <span>${escapeHtml(exp.title)}</span>
+                <span class="date">${escapeHtml(exp.date)}</span>
+              </div>
+              <p class="org">${escapeHtml(exp.org)}</p>
+              <ul class="details">
+                ${exp.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+              </ul>
+            </article>
+          `
+        )
+        .join("");
+
+      document.getElementById("skillsGrid").innerHTML = data.skills
+        .map(
+          (s) => `
+            <div class="skill-group">
+              <h3>${escapeHtml(s.group)}</h3>
+              <p>${escapeHtml(s.items)}</p>
+            </div>
+          `
+        )
+        .join("");
+
+      document.getElementById("eduList").innerHTML = data.education
+        .map(
+          (ed) => `
+            <article class="item">
+              <div class="item-head">
+                <span>${escapeHtml(ed.title)}</span>
+                <span class="date">${escapeHtml(ed.date)}</span>
+              </div>
+              <p class="org">${escapeHtml(ed.org)}</p>
+            </article>
+          `
+        )
+        .join("");
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      localStorage.setItem("cv_lang", lang);
+      updateThemeButton();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => render(btn.dataset.lang));
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      localStorage.setItem("cv_theme", currentTheme);
+      updateThemeButton();
+    });
+
+    render(currentLang);
+  </script>
+</body>
+</html>
